@@ -1,0 +1,25 @@
+STATISTICAL ANALYSIS RESULTS
+================================================================================
+
+Friedman Test:
+  Statistic: 29.7000
+  P-value: 0.000006
+
+Average Ranks:
+  ABC: 3.50
+  FPA: 5.00
+  Queen-ABC: 3.50
+  Multi-Colony-Queen-ABC: 1.12
+  Hybrid-Queen-MC-ABC-FPA: 1.88
+
+Pairwise Comparisons:
+  ABC vs FPA: p = 0.007812 (significant)
+  ABC vs Queen-ABC: p = 0.945312
+  ABC vs Multi-Colony-Queen-ABC: p = 0.007812 (significant)
+  ABC vs Hybrid-Queen-MC-ABC-FPA: p = 0.007812 (significant)
+  FPA vs Queen-ABC: p = 0.007812 (significant)
+  FPA vs Multi-Colony-Queen-ABC: p = 0.007812 (significant)
+  FPA vs Hybrid-Queen-MC-ABC-FPA: p = 0.007812 (significant)
+  Queen-ABC vs Multi-Colony-Queen-ABC: p = 0.007812 (significant)
+  Queen-ABC vs Hybrid-Queen-MC-ABC-FPA: p = 0.007812 (significant)
+  Multi-Colony-Queen-ABC vs Hybrid-Queen-MC-ABC-FPA: p = 0.015625 (significant)
