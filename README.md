@@ -1,6 +1,7 @@
 # Artificial Bee Colony Optimization for Machine Learning
 
-[![tests](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/actions/workflows/tests.yml/badge.svg)](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/actions/workflows/tests.yml)
+[![tests](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/actions/workflows/tests.yml)
+[![GitHub release](https://img.shields.io/github/v/release/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-?logo=github&label=release)](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/releases/latest)
 
 Artificial Bee Colony (ABC) metaheuristics applied to model optimization: searching the architecture and training settings of graph neural networks, tuning support vector machines, and hybridizing ABC with simulated annealing and a Q-learning controller. The installable package `abc_framework` counts every objective evaluation, so all variants can be compared at **equal evaluation budgets** with seeded, reproducible runs.
 
@@ -21,6 +22,14 @@ Artificial Bee Colony (ABC) metaheuristics applied to model optimization: search
 | Research notebooks and saved figures | `notebook/`, `framework_demo/` | Kept with their original outputs |
 
 ## Install
+
+Install the released wheel from the [v0.1.0 GitHub release](https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/releases/tag/v0.1.0) (the release also carries the source archive and `SHA256SUMS.txt`):
+
+```bash
+pip install https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/releases/download/v0.1.0/abc_framework-0.1.0-py3-none-any.whl
+```
+
+Or work from a clone, for the tests, benchmarks and notebooks:
 
 ```bash
 git clone https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-.git
