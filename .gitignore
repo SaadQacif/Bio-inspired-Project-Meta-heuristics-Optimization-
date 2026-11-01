@@ -1,0 +1,9 @@
+.pyc
+/core/.pyc
+_pycache__/*
+core/pycache__/*
+# Python build and cache files
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/

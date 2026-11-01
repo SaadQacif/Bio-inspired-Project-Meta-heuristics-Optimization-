@@ -10,8 +10,8 @@ def test_basic_svm_optimization():
     print("Testing SVM Optimization...")
     
     try:
-        from problems.svm_optimization import create_svm_problem
-        from core.enhanced_abc import EnhancedABC
+        from abc_framework.problems.svm_optimization import create_svm_problem
+        from abc_framework.core.enhanced_abc import EnhancedABC
         
         # Create a simple SVM problem
         print("1. Creating SVM problem with iris dataset...")
@@ -69,7 +69,7 @@ def test_dataset_loading():
     print("\nTesting Dataset Loading...")
     
     try:
-        from problems.svm_optimization import SVMDatasetLoader
+        from abc_framework.problems.svm_optimization import SVMDatasetLoader
         
         # Get available datasets
         available = SVMDatasetLoader.get_available_datasets()

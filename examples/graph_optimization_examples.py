@@ -10,22 +10,22 @@ import pandas as pd
 
 # Import framework components
 try:
-    from ..problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
-    from ..problems.graph_recommender import GraphRecommenderProblem
-    from ..core.graph_abc import GraphEnhancedABC, GraphRLABC
-    from ..core.enhanced_abc import EnhancedABC
-    from ..experiments.graph_visualization import GraphOptimizationVisualizer
+    from abc_framework.problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
+    from abc_framework.problems.graph_recommender import GraphRecommenderProblem
+    from abc_framework.core.graph_abc import GraphEnhancedABC, GraphRLABC
+    from abc_framework.core.enhanced_abc import EnhancedABC
+    from abc_framework.experiments.graph_visualization import GraphOptimizationVisualizer
 except ImportError:
     # Fallback for direct execution
     import sys
     import os
     sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     
-    from problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
-    from problems.graph_recommender import GraphRecommenderProblem
-    from core.graph_abc import GraphEnhancedABC, GraphRLABC
-    from core.enhanced_abc import EnhancedABC
-    from experiments.graph_visualization import GraphOptimizationVisualizer
+    from abc_framework.problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
+    from abc_framework.problems.graph_recommender import GraphRecommenderProblem
+    from abc_framework.core.graph_abc import GraphEnhancedABC, GraphRLABC
+    from abc_framework.core.enhanced_abc import EnhancedABC
+    from abc_framework.experiments.graph_visualization import GraphOptimizationVisualizer
 
 
 class GraphOptimizationExamples:

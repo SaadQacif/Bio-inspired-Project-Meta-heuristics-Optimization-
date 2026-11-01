@@ -24,8 +24,8 @@ def test_framework_availability():
     
     # Test core ABC
     try:
-        from core.enhanced_abc import EnhancedABC
-        from core.base_abc import BaseABC
+        from abc_framework.core.enhanced_abc import EnhancedABC
+        from abc_framework.core.base_abc import BaseABC
         availability['core_abc'] = True
         print("✅ Core ABC algorithms available")
     except ImportError as e:
@@ -51,8 +51,8 @@ def test_framework_availability():
             # These imports might fail due to relative import issues
             # But we can still demonstrate the concepts
             try:
-                from problems.graph_problems import GraphCutProblem
-                from core.graph_abc import GraphEnhancedABC
+                from abc_framework.problems.graph_problems import GraphCutProblem
+                from abc_framework.core.graph_abc import GraphEnhancedABC
                 availability['graph_optimization'] = True
                 print("✅ Graph optimization modules available")
             except ImportError:
@@ -362,7 +362,7 @@ def create_usage_guide():
     usage_examples = {
         "Basic Optimization": '''
 # Example 1: Basic function optimization
-from core.enhanced_abc import EnhancedABC
+from abc_framework.core.enhanced_abc import EnhancedABC
 
 def my_function(x):
     return sum(xi**2 for xi in x)  # Minimize sum of squares
@@ -380,8 +380,8 @@ best_solution, best_fitness = abc.optimize()
         
         "SVM Optimization": '''
 # Example 2: SVM hyperparameter optimization
-from problems.svm_optimization import create_svm_problem
-from core.enhanced_abc import EnhancedABC
+from abc_framework.problems.svm_optimization import create_svm_problem
+from abc_framework.core.enhanced_abc import EnhancedABC
 
 svm_problem = create_svm_problem(
     dataset_name='iris',
@@ -402,8 +402,8 @@ results = svm_problem.evaluate_best_model()
         
         "Graph Optimization": '''
 # Example 3: Graph cut optimization
-from problems.graph_problems import GraphCutProblem
-from core.graph_abc import GraphEnhancedABC
+from abc_framework.problems.graph_problems import GraphCutProblem
+from abc_framework.core.graph_abc import GraphEnhancedABC
 import networkx as nx
 
 # Create or load your graph
@@ -428,8 +428,8 @@ best_solution, best_fitness = abc.optimize()
         
         "Recommendation System": '''
 # Example 4: Recommendation system optimization
-from problems.graph_recommender import GraphRecommenderProblem
-from core.graph_abc import GraphRLABC
+from abc_framework.problems.graph_recommender import GraphRecommenderProblem
+from abc_framework.core.graph_abc import GraphRLABC
 
 # Your user-item rating matrix
 user_item_matrix = load_your_ratings()

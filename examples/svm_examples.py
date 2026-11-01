@@ -12,8 +12,8 @@ import os
 # Add parent directory to path for imports
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
-from problems.svm_optimization import SVMOptimizationProblem, SVMDatasetLoader, create_svm_problem
-from core.enhanced_abc import EnhancedABC
+from abc_framework.problems.svm_optimization import SVMOptimizationProblem, SVMDatasetLoader, create_svm_problem
+from abc_framework.core.enhanced_abc import EnhancedABC
 from sklearn.svm import SVC, SVR
 from sklearn.metrics import accuracy_score, mean_squared_error
 
@@ -122,19 +122,8 @@ class SVMExperimentRunner:
         return results
     
     def _get_baseline_performance(self, svm_problem: SVMOptimizationProblem) -> float:
-        """Get baseline SVM performance with default parameters."""
-        if svm_problem.problem_type == 'classification':
-            model = SVC(kernel=svm_problem.kernel_type, random_state=svm_problem.random_state)
-        else:
-            model = SVR(kernel=svm_problem.kernel_type)
-        
-        from sklearn.model_selection import cross_val_score
-        scores = cross_val_score(
-            model, svm_problem.X_train_scaled, svm_problem.y_train,
-            cv=svm_problem.cv, scoring=svm_problem.scoring, n_jobs=-1
-        )
-        
-        return np.mean(scores)
+        """Get baseline SVM performance with default parameters (scaling fitted per fold)."""
+        return svm_problem.baseline_score()
     
     def _print_results(self, results: Dict[str, Any]):
         """Print experiment results."""

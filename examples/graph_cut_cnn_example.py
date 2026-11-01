@@ -23,7 +23,7 @@ import os
 
 # Import our graph cut CNN implementation
 try:
-    from problems.graph_cut_cnn import (
+    from abc_framework.problems.graph_cut_cnn import (
         GraphCutRegularizedCNN, 
         GraphCutCNNTrainer, 
         create_synthetic_dataset,
@@ -36,7 +36,7 @@ except ImportError:
 
 # Import ABC framework
 try:
-    from core.enhanced_abc import EnhancedABC
+    from abc_framework.core.enhanced_abc import EnhancedABC
     ABC_AVAILABLE = True
 except ImportError:
     print("⚠️  ABC framework not available")

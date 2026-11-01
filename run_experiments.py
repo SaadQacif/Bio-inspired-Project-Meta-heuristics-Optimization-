@@ -5,8 +5,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from experiments.run_experiment import ExperimentRunner
-from experiments.visualize_results import ResultsVisualizer
+from abc_framework.experiments.run_experiment import ExperimentRunner
+from abc_framework.experiments.visualize_results import ResultsVisualizer
 import matplotlib.pyplot as plt
 
 def main():

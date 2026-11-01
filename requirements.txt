@@ -1,22 +1,24 @@
-# Core dependencies
-numpy>=1.21.0
-matplotlib>=3.5.0
-pandas>=1.3.0
+# Mirrors pyproject.toml; tests/test_packaging.py checks that the two agree.
+# Installing the package itself is simpler:  pip install -e ".[test,graph,viz]"
 
-# Machine Learning dependencies
-scikit-learn>=1.0.0
+# Core dependencies ([project] dependencies)
+numpy>=1.21
+scipy>=1.7
+pandas>=1.3
+scikit-learn>=1.0
 
-# Graph optimization dependencies (optional)
-networkx>=2.6.0
-scipy>=1.7.0
+# Optional: graph problems (extra "graph")
+networkx>=2.6
 
-# Optional dependencies for enhanced visualization
-seaborn>=0.11.0
+# Optional: plotting in the example scripts (extra "viz")
+matplotlib>=3.5
+seaborn>=0.11
 
-# Development dependencies (optional)
-jupyter>=1.0.0
-notebook>=6.4.0
+# Optional: tests (extra "test")
+pytest>=7
 
-# Testing dependencies (optional)
-pytest>=6.0.0
-pytest-cov>=2.12.0
+# Optional: PyTorch graph-cut scripts (extra "deep"), not installed by default
+# torch>=1.12
+
+# The notebooks additionally need Jupyter (and PyTorch Geometric for 1.RL_ABC.ipynb);
+# they are not package dependencies.

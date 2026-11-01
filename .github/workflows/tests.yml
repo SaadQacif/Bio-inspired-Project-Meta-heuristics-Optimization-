@@ -1,0 +1,63 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Keep in step with requires-python and the classifiers in pyproject.toml.
+        python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[test,graph]"
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Smoke-run the equal-budget benchmark
+        run: python benchmarks/equal_budget.py --dim 5 --budget 2000 --seeds 3 --out /tmp/bench
+      - name: Smoke-run the queen equal-budget benchmark
+        run: python benchmarks/queen_equal_budget.py --dim 5 --budget 2000 --seeds 3 --out /tmp/queen-bench
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the wheel and source archive
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check --strict dist/*
+      - name: Check archive contents
+        run: |
+          tar -tzf dist/*.tar.gz > sdist.txt
+          for f in benchmarks/equal_budget.py benchmarks/queen_equal_budget.py \
+                   benchmarks/results/runs.csv benchmarks/results/summary.csv \
+                   benchmarks/queen_results/runs.csv benchmarks/queen_results/summary.csv \
+                   tests/test_api_contract.py tools/check_installed.py requirements.txt LICENSE.md; do
+            grep -q "/$f$" sdist.txt || { echo "missing from sdist: $f"; exit 1; }
+          done
+          ! grep -qiE "\.pdf$|\.ipynb$|__pycache__" sdist.txt
+          python -m zipfile -l dist/*.whl | awk 'NR>1 {print $1}' > wheel.txt
+          ! grep -vE "^abc_framework(/|-)" wheel.txt
+          grep -qE "^abc_framework-[^/]+\.dist-info/licenses/LICENSE\.md$" wheel.txt
+      - name: Install the wheel in a fresh environment
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/python -m pip install "$(ls dist/*.whl)[test,graph]"
+      - name: Test the installed wheel outside the source tree
+        run: |
+          cp -r tests tools/check_installed.py /tmp/
+          cd /tmp
+          /tmp/wheel-env/bin/python check_installed.py
+          /tmp/wheel-env/bin/python -m pytest -q -p no:cacheprovider tests

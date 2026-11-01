@@ -1,0 +1,58 @@
+[build-system]
+# 77+ writes the SPDX License-Expression and License-File metadata (PEP 639).
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abc-framework"
+dynamic = ["version"]
+description = "Artificial Bee Colony optimization (standard, simulated-annealing, RL-controlled, queen and multi-colony variants) with exact evaluation budgets"
+readme = "README.md"
+# Keep in step with the CI matrix in .github/workflows/tests.yml.
+requires-python = ">=3.10"
+# Source-available, not open source: noncommercial use (including research) only.
+license = "PolyForm-Noncommercial-1.0.0"
+license-files = ["LICENSE.md"]
+authors = [{ name = "Saâd Qacif" }]
+keywords = ["artificial bee colony", "metaheuristics", "optimization", "swarm intelligence",
+            "hyperparameter optimization"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "numpy>=1.21",
+    "scipy>=1.7",
+    "pandas>=1.3",
+    "scikit-learn>=1.0",
+]
+
+[project.optional-dependencies]
+graph = ["networkx>=2.6"]
+viz = ["matplotlib>=3.5", "seaborn>=0.11"]
+deep = ["torch>=1.12"]
+test = ["pytest>=7"]
+
+[project.urls]
+Homepage = "https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-"
+Source = "https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-"
+Issues = "https://github.com/SaadQacif/Bio-inspired-Project-Meta-heuristics-Optimization-/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "abc_framework.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["abc_framework*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

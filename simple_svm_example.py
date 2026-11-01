@@ -6,8 +6,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from problems.svm_optimization import create_svm_problem
-from core.enhanced_abc import EnhancedABC
+from abc_framework.problems.svm_optimization import create_svm_problem
+from abc_framework.core.enhanced_abc import EnhancedABC
 import time
 
 def main():
@@ -30,14 +30,8 @@ def main():
     print(f"Optimizing: C and gamma parameters")
     
     # Get baseline performance
-    from sklearn.svm import SVC
-    from sklearn.model_selection import cross_val_score
-    baseline_model = SVC(kernel='rbf', random_state=42)
-    baseline_scores = cross_val_score(
-        baseline_model, svm_problem.X_train_scaled, svm_problem.y_train,
-        cv=svm_problem.cv, scoring='accuracy'
-    )
-    baseline_score = baseline_scores.mean()
+    # Default SVC, scaled inside each CV training fold
+    baseline_score = svm_problem.baseline_score()
     
     print(f"Baseline accuracy: {baseline_score:.4f}")
     

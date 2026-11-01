@@ -1,0 +1,7 @@
+# Source archive extras: the benchmark scripts and saved results the README
+# tells readers to run and inspect, and the installed-package smoke test.
+# The wheel contains only the abc_framework package.
+graft benchmarks
+include tools/check_installed.py
+include requirements.txt
+global-exclude __pycache__ *.py[cod]

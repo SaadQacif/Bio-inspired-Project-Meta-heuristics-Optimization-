@@ -5,10 +5,14 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from problems.svm_optimization import create_svm_problem
-from core.enhanced_abc import EnhancedABC
+from abc_framework.problems.svm_optimization import create_svm_problem
+from abc_framework.core.enhanced_abc import EnhancedABC
 import time
 import numpy as np
+
+BUDGET = 300  # objective evaluations per variant
+SEED = 0
+
 
 def run_comparison():
     print("🔬 ABC Algorithm Comparison for SVM Optimization")
@@ -24,7 +28,7 @@ def run_comparison():
     
     print(f"Dataset: {dataset_name.title()}")
     print(f"Problem: SVM hyperparameter optimization (C, gamma)")
-    print(f"Configuration: 15 bees, 20 iterations (quick comparison)")
+    print(f"Configuration: 15 bees, {BUDGET} objective evaluations each, seed {SEED}")
     print()
     
     results = {}
@@ -35,7 +39,9 @@ def run_comparison():
         num_bees=15,
         bounds=svm_problem.bounds,
         objective_function=svm_problem.evaluate,
-        max_iterations=20,
+        max_iterations=None,
+        max_evaluations=BUDGET,
+        seed=SEED,
         use_sa=False,   # Disable Simulated Annealing
         use_pbsa=False  # Disable Population-Based SA
     )
@@ -76,7 +82,9 @@ def run_comparison():
         num_bees=15,
         bounds=svm_problem_enhanced.bounds,
         objective_function=svm_problem_enhanced.evaluate,
-        max_iterations=20,
+        max_iterations=None,
+        max_evaluations=BUDGET,
+        seed=SEED,
         use_sa=True,     # Enable Simulated Annealing
         use_pbsa=True,   # Enable Population-Based SA
         pbsa_interval=5  # Apply PBSA every 5 iterations
@@ -181,33 +189,17 @@ def run_comparison():
     # Conclusion
     print(f"\n🏆 CONCLUSION")
     print("-" * 30)
-    if results['enhanced']['test_accuracy'] > results['basic']['test_accuracy']:
-        winner = "Enhanced ABC"
-        advantage = "better solution quality"
-    elif results['enhanced']['test_accuracy'] == results['basic']['test_accuracy']:
-        if results['enhanced']['time'] < results['basic']['time']:
-            winner = "Enhanced ABC"
-            advantage = "same quality in less time"
-        else:
-            winner = "Basic ABC"
-            advantage = "same quality with less computational overhead"
+    # Compare on the objective both searches optimised (cross-validated score),
+    # not on the held-out test split, which neither search saw.
+    basic_fitness, enhanced_fitness = results['basic']['fitness'], results['enhanced']['fitness']
+    if abs(basic_fitness - enhanced_fitness) <= 1e-12:
+        print("Both variants reached the same cross-validated score with the same budget.")
     else:
-        winner = "Basic ABC"
-        advantage = "better solution quality"
-    
-    print(f"Winner: {winner}")
-    print(f"Reason: {advantage}")
-    
-    if winner == "Enhanced ABC":
-        print(f"The enhanced features (SA + PBSA) successfully improved the optimization!")
-    else:
-        print(f"For this particular problem, the basic ABC was sufficient.")
-    
-    print(f"\n💡 Recommendations:")
-    print(f"   • For quick experiments: Use Basic ABC")
-    print(f"   • For best results: Use Enhanced ABC with more iterations")
-    print(f"   • For production use: Enhanced ABC with 30+ bees and 50+ iterations")
-    
+        better = "Enhanced ABC" if enhanced_fitness < basic_fitness else "Basic ABC"
+        print(f"{better} reached the better cross-validated score with the same budget.")
+    print("This is a single seed on a single split; use benchmarks/equal_budget.py")
+    print("for multi-seed comparisons with significance tests.")
+
     return results
 
 if __name__ == "__main__":

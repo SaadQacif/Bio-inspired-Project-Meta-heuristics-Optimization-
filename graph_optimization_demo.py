@@ -17,16 +17,16 @@ from typing import Dict, Any, List
 # Try to import framework components
 try:
     # Core ABC algorithms
-    from core.enhanced_abc import EnhancedABC
-    from core.base_abc import BaseABC
+    from abc_framework.core.enhanced_abc import EnhancedABC
+    from abc_framework.core.base_abc import BaseABC
     
     # Graph optimization (if available)
     try:
         import networkx as nx
-        from problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
-        from problems.graph_recommender import GraphRecommenderProblem
-        from core.graph_abc import GraphEnhancedABC, GraphRLABC
-        from experiments.graph_visualization import GraphOptimizationVisualizer
+        from abc_framework.problems.graph_problems import GraphCutProblem, MaxFlowMinCutProblem
+        from abc_framework.problems.graph_recommender import GraphRecommenderProblem
+        from abc_framework.core.graph_abc import GraphEnhancedABC, GraphRLABC
+        from abc_framework.experiments.graph_visualization import GraphOptimizationVisualizer
         GRAPH_OPTIMIZATION_AVAILABLE = True
     except ImportError:
         GRAPH_OPTIMIZATION_AVAILABLE = False
